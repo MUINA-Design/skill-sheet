@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>H.Y | AI導入コンサルタント / フルサイクルAIエンジニア</title>
+<style>
+  :root {
+    --navy: #1F3864;
+    --ink: #1a1a2e;
+    --muted: #5a6478;
+    --line: #d8dee9;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --accent-bg: #eef1f6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    color: var(--ink); background: var(--bg);
+    line-height: 1.8; font-size: 15.5px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { background: var(--navy); color: #fff; padding: 44px 0 36px; }
+  .hero .role { font-size: 13px; letter-spacing: 0.15em; opacity: 0.85; margin-bottom: 6px; }
+  .hero h1 { font-size: 28px; font-weight: 700; }
+  .hero .sub { margin-top: 12px; font-size: 14.5px; opacity: 0.92; max-width: 620px; }
+  .hero .conds { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero .conds span {
+    border: 1px solid rgba(255,255,255,0.45); border-radius: 999px;
+    padding: 3px 14px; font-size: 12.5px;
+  }
+
+  .stats { background: #fff; border-bottom: 1px solid var(--line); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat { padding: 18px 8px; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat .num { color: var(--navy); font-size: 24px; font-weight: 700; line-height: 1.3; }
+  .stat .label { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  section { padding: 36px 0 4px; }
+  h2 {
+    color: var(--navy); font-size: 20px; margin-bottom: 16px;
+    padding-bottom: 6px; border-bottom: 2.5px solid var(--navy);
+  }
+  p { margin-bottom: 12px; }
+  .note { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .links a { color: var(--navy); font-weight: 600; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 20px; margin-bottom: 12px;
+  }
+  .card .title { color: var(--navy); font-size: 15.5px; font-weight: 700; }
+  .card .oneline { font-size: 14px; margin-top: 6px; }
+  .card .oneline strong { color: var(--navy); }
+
+  details { margin-top: 10px; }
+  summary {
+    cursor: pointer; font-size: 13px; color: var(--navy); font-weight: 600;
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 0;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; font-weight: 700; width: 1em; }
+  details[open] summary::before { content: "−"; }
+  details .body {
+    margin-top: 8px; padding: 12px 14px; background: var(--accent-bg);
+    border-radius: 6px; font-size: 13.5px;
+  }
+  details .body p { margin-bottom: 8px; }
+  details .body p:last-child { margin-bottom: 0; }
+  .tech { font-size: 12.5px; color: var(--muted); }
+
+  table.plain { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  table.plain th, table.plain td { border: 1px solid var(--line); padding: 9px 14px; vertical-align: top; text-align: left; }
+  table.plain th { background: var(--navy); color: #fff; font-weight: 600; white-space: nowrap; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chips span {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 14px; font-size: 13px; color: var(--ink);
+  }
+  .chips span b { color: var(--navy); font-weight: 700; }
+
+  .pr-item { margin-bottom: 14px; }
+  .pr-item h3 {
+    color: var(--navy); font-size: 15px; border-left: 4px solid var(--navy);
+    padding-left: 10px; margin-bottom: 4px;
+  }
+  .pr-item p { font-size: 14px; margin-bottom: 0; }
+
+  footer {
+    margin-top: 44px; padding: 26px 0 36px; background: var(--navy);
+    color: rgba(255,255,255,0.85); font-size: 12.5px; text-align: center;
+  }
+
+  .print-btn {
+    position: fixed; right: 18px; bottom: 18px; z-index: 20;
+    background: var(--navy); color: #fff; border: none; border-radius: 999px;
+    padding: 10px 20px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(31,56,100,0.35);
+    font-family: inherit;
+  }
+  .print-btn:hover { background: #2d4a7a; }
+
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-btn { display: none; }
+    .wrap { max-width: 100%; padding: 0; }
+    header.hero { padding: 24px 16px 20px; border-radius: 6px; }
+    .stats .wrap { padding: 0 8px; }
+    section { padding: 18px 0 2px; }
+    .card { break-inside: avoid; padding: 12px 16px; margin-bottom: 10px; }
+    table.plain tr { break-inside: avoid; }
+    .pr-item { break-inside: avoid; }
+    summary { display: none; }
+    details .body { margin-top: 6px; padding: 8px 12px; }
+    details > .body { display: block; }
+    a { color: var(--navy); text-decoration: none; }
+    .links a::after, details .body a::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: var(--muted); word-break: break-all; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 23px; }
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: none; }
+    .stat { border-top: 1px solid var(--line); }
+    .stat:nth-child(-n+2) { border-top: none; }
+    table.plain { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="role">AI導入コンサルタント / フルサイクルAIエンジニア</div>
+    <h1>H.Y</h1>
+    <div class="sub">企業の業務に入り込む生成AIシステムを、要望ヒアリングから要件定義・開発・納品・運用定着まで一人で担当しています。</div>
+    <div class="conds">
+      <span>広島県 / フルリモート希望</span>
+      <span>週3〜5日で相談可</span>
+      <span>準委任(業務委託)希望</span>
+      <span>開始時期 応相談</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num">5件+</div><div class="label">生成AI業務システム<br>納品(東証上場企業経由)</div></div>
+    <div class="stat"><div class="num">約8割</div><div class="label">削減した作業時間<br>(AI仕訳・営業支援)</div></div>
+    <div class="stat"><div class="num">312件</div><div class="label">自動テスト<br>(push時に自動実行)</div></div>
+    <div class="stat"><div class="num">8年</div><div class="label">IT実務<br>(うちAI・機械学習 6年)</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="summary">
+  <h2>概要</h2>
+  <p>国立研究機関で地球環境予測AIモデルの研究開発に6年半従事(Python / 機械学習 / スーパーコンピュータ運用)。フリーランス独立後は、東証上場企業との業務委託で企業向け生成AI導入案件を一気通貫で担当しています。</p>
+  <p>設計の軸は、<strong>AIの非決定的な出力を人間確認前提のフローに組み込むこと</strong>です。確信の持てない判定だけを人に回し、計算や整形はコードで保証し、実データ検証とCIで品質を保ちます。</p>
+  <p class="links">公開リポジトリ: <a href="https://github.com/MUINA-Design/rag-pipeline-lab" target="_blank" rel="noopener">rag-pipeline-lab</a>(RAGパイプラインの自作と、精度評価evalの整備を進めています)</p>
+</section>
+
+<section id="works">
+  <h2>主な案件実績</h2>
+  <p class="note">※ クライアント名は守秘義務の範囲で業種表記。各案件とも要件定義から納品・運用まで単独担当。詳細は「+」で開けます。</p>
+
+  <div class="card">
+    <div class="title">レシート自動処理システム(税理士事務所向けAI自動仕訳)</div>
+    <div class="oneline">レシートPDF→勘定科目判定→会計ソフト取込CSVまで自動化。<strong>1枚数分の手入力を数十秒の確認のみに(約8割削減)</strong>、300社展開想定の設計。</div>
+    <details><summary>詳細を見る</summary><div class="body">
+      <p>GAS + Gemini 2.5 Flash(マルチモーダル)で日付・金額・税率・インボイス番号等を構造化し、過去の仕訳日記帳を学習した勘定科目の自動判定、消費税区分・軽減税率の算定、厳格仕様(Shift_JIS / 45列固定)のCSV出力までを自動化。AIの判定と決定論的な計算を分離し、確信の持てない判定は赤表示で人間確認に回す運用設計。GASの6分制限・APIレート制限にはバッチ分割と指数バックオフで対応。ユニットテスト・実PDFでのE2E検証・GitHub Actions CIを整備し、クライアントフィードバック全21件を優先度整理して折衝。</p>
+      <p class="tech">技術: Google Apps Script, Gemini API, プロンプト設計, CSV/文字コード処理, CI</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="title">業務フロー・ヒアリングAI(建築・リフォーム会社向け / GCP本番運用中)</div>
+    <div class="oneline">AIとの対話で業務の暗黙知を文書化するWebシステム。<strong>会議不要でMarkdown初稿が得られる形に転換</strong>。自動テスト312件をpush時に自動実行。</div>
+    <details><summary>詳細を見る</summary><div class="body">
+      <p>9フェーズの業務フローをフェーズ別プロンプトのヒアリングチャットで聞き出し、案件管理・Markdown出力まで実装。FastAPIバックエンドをCloud Runにデプロイし、ステートレス設計・環境変数による機密管理を実装。認証は当初のBasic認証からIAP+ロール判定へ移行。本番障害(フェーズ遷移停止)の調査でフロントエンドのエラーハンドリング欠如を特定・修正し再発防止。継続開発で機能を拡張し、自動テストは計312件(pytest 279+JS 33、2026年12月時点)、失敗するとpushできない運用。</p>
+      <p class="tech">技術: Python, FastAPI, Gemini API, Cloud Run / GCS, pytest, IAP・ロール判定</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="title">動画マニュアル自動生成パイプライン(ITシステム会社向け)</div>
+    <div class="oneline">操作動画から画像入りWordマニュアルを自動生成。<strong>1本約8時間→約1時間(約85%削減)</strong>。クライアントが自社サービスへの組込を検討する評価。</div>
+    <details><summary>詳細を見る</summary><div class="body">
+      <p>Whisperのタイムスタンプ付き文字起こしと、固定間隔/シーン変化検知のスクリーンショット抽出を対応づけた構造化JSONを生成し、Custom GPTと連携して手順整理・画像選定・Word生成まで自動化。納品後にブラウザGUI版へ拡張し、venv自動構築込みのWindowsワンクリック導入パッケージを整備。依存ライブラリ非互換やプロキシ環境起因の障害も特定・解消し、クリーン環境での再現テストを納品標準に。</p>
+      <p class="tech">技術: Python, ffmpeg, Whisper, Custom GPT, Gradio, Windows配布パッケージング</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="title">営業支援AI「商談フォローアシスタント」(ITシステム会社向け)</div>
+    <div class="oneline">商談報告を貼るだけで分析サマリー・確認事項・返信文を自動生成。<strong>1件約15分→約3分(約8割削減)</strong>、実商談データで検証済み。</div>
+    <details><summary>詳細を見る</summary><div class="body">
+      <p>業種・フェーズ・温度感の自動判定と自社サービス適合の4段階判定、優先度付きヒアリング項目、完成状態の返信文を一括生成するカスタムGPTを構築。業種別4分類×26項目のヒアリングチェックリストと提案軸テンプレートを実商談データの検証から組み込み、納品説明資料まで一式納品。</p>
+      <p class="tech">技術: Custom GPT, プロンプト設計, Few-shot設計, ナレッジ設計(RAG)</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="title">見積作成支援AI(清掃会社向け)</div>
+    <div class="oneline">「見積を作るAI」ではなく「前後を支援する整理・監査AI」として設計。<strong>AIに金額の最終判断をさせない制約で誤見積リスクを構造的に排除</strong>。</div>
+    <details><summary>詳細を見る</summary><div class="body">
+      <p>下見メモ整理・清掃箇所候補提示・確認事項抽出・見積チェックの4機能に役割を絞り、既存の見積計算ロジック(スプレッドシート)を変えずに導入できる構成を提案。実際の見積シート雛形の列構成を分析してプロンプトに反映し、確認観点そのものを標準化。初期構築15〜25時間に抑えて導入ハードルを最小化。</p>
+      <p class="tech">技術: Custom GPT, プロンプトエンジニアリング, GAS + Gemini API(拡張設計)</p>
+    </div></details>
+  </div>
+
+  <details><summary>その他の自社開発(RAG・動画パイプライン・帳票システム等)</summary><div class="body">
+    <p>RAGパイプライン(見出しベース分割→embedding→ベクトル検索→厳格グラウンディング。<a href="https://github.com/MUINA-Design/rag-pipeline-lab" target="_blank" rel="noopener">公開リポジトリ</a>で精度評価evalを整備中)、動画自動生成パイプライン(生成AIとレビュアーAIを分離したマルチエージェント構成)、ニュース要約自動配信(GAS + Gemini API)、帳票自動発行Webシステム(Flask + WeasyPrint・8種の帳票PDF・インボイス対応・実務運用中)、モバイルアプリ(React Native / Expo + Firebase)等。事業計画・10年財務モデルの策定経験あり。</p>
+  </div></details>
+</section>
+
+<section id="skills">
+  <h2>スキル・技術スタック</h2>
+  <div class="chips">
+    <span><b>Python</b> 6年(FastAPI / Flask)</span>
+    <span><b>生成AI</b> Gemini / GPT / Claude API</span>
+    <span><b>RAG</b> 構成設計・自作</span>
+    <span><b>GCP</b> Cloud Run本番運用</span>
+    <span><b>機械学習</b> scikit-learn / 研究6年</span>
+    <span><b>CI/テスト</b> pytest / GitHub Actions</span>
+    <span><b>GAS</b> / JavaScript</span>
+    <span><b>Linux / HPC</b> 6年半</span>
+    <span><b>AI駆動開発</b> Claude Code / Codex</span>
+    <span><b>デザイン</b> UI / グラフィック実務</span>
+  </div>
+  <details><summary>全スタックの詳細を見る</summary><div class="body">
+    <p><strong>生成AI / LLM:</strong> Gemini API(2.5 Flash・マルチモーダル / google-genai SDK), OpenAI GPT系(Custom GPT + Code Interpreter), Claude API, プロンプト設計, Few-shot設計, RAG構成設計, マルチエージェント設計, Whisper, VOICEVOX</p>
+    <p><strong>機械学習 / データ:</strong> 地球環境予測AIモデルの研究開発・運用(6年・セルオートマトン×機械学習、scikit-learnでのモデル構築/特徴量設計/精度改善), 大規模観測・シミュレーションデータ処理, Linux / HPC(スーパーコンピュータ運用)</p>
+    <p><strong>AI実務適用設計:</strong> 非決定論的なAI判定と決定論的処理の分離設計, 人間確認前提の運用フロー, レート制限対策(モデル自動フォールバック / 指数バックオフ), AI品質管理サブエージェント構成</p>
+    <p><strong>言語 / FW:</strong> Python 通算6年(FastAPI, Flask, Gradio), JavaScript / TypeScript 1年強(GAS, React Native / Expo), bash 10年, Fortran90 1年半, Linux 6年半</p>
+    <p><strong>クラウド / インフラ:</strong> Google Cloud(Cloud Run, Cloud Storage, Artifact Registry), Firebase, ステートレス設計, 認証・アクセス制御(IAP+ロール判定, Basic認証), SQLite</p>
+    <p><strong>品質保証 / CI:</strong> pytest(外部APIモック化), 実データE2E検証, GitHub Actions, push時のテスト自動実行(失敗時はpush不可), クリーン環境での再現テスト, バージョン固定</p>
+    <p><strong>業務ツール開発:</strong> 会計ソフト連携CSV(Shift_JIS / 固定列), WeasyPrint / ReportLab帳票PDF, Office文書自動生成, 動画処理, Windows配布パッケージ</p>
+    <p><strong>上流工程 / 折衝:</strong> 要望ヒアリング, 要件定義, 機能仕様書・テスト計画, 見積・提案書, クライアント折衝, 操作マニュアル・納品資料, 事業計画・財務モデル策定</p>
+    <p><strong>AI駆動開発:</strong> Claude Code / Codex等の複数エージェント併用のディレクション, MCP連携, YAMLベースのパイプライン設計</p>
+    <p><strong>デザイン:</strong> UI設計, グラフィックデザイン(大型商業施設の展示・広告の納品実績), Live2D, After Effects, Illustrator / Photoshop</p>
+  </div></details>
+</section>
+
+<section id="history">
+  <h2>経歴</h2>
+  <table class="plain">
+    <tr><th>2014.9〜2021.3</th><td>環境分野の国立研究機関|地球環境予測AIモデルの研究開発(機械学習・HPC運用)、約80名規模の研究センター公式サイト立ち上げをディレクション</td></tr>
+    <tr><th>2019.10〜現在</th><td>フリーランス(デザイン事業)|大型水族館の展示・広告等を受注〜納品まで単独完遂(累計30件以上)</td></tr>
+    <tr><th>2025〜現在</th><td>東証上場の営業・業務支援企業と業務委託|企業クライアント向け生成AI導入案件を一人称で担当</td></tr>
+  </table>
+  <details><summary>経歴の詳細を見る</summary><div class="body">
+    <p><strong>国立研究機関(2014〜2021):</strong> 土地利用データ(セル形式・過去数十年分)から将来約50年の変化を予測するモデル(セルオートマトン×機械学習)の構築・精度改善をPython / scikit-learnで担当。特徴量設計と、予測図×実測図のセル単位照合による精度評価を実施。並行してオープンソースの全球3次元大気化学輸送モデルをLinux/スーパーコンピュータ環境に構築し、50〜100年スケールの計算(出力はテラバイト級)をバッチ運用。新設研究センターの公式サイト立ち上げでは、国の機関のセキュリティ要件を情報部門と調整しつつ要件定義・設計・デザインを行い、実装担当1名をディレクションして公開まで完遂。</p>
+    <p><strong>フリーランス(2019〜):</strong> A0ポスター15枚・メイン看板・Webバナーで構成される企画展を約1ヶ月で単独制作(来場者の感情の流れを設計した展示構成で大きな反響)など、受注〜要件整理〜制作〜納品を単独完遂。</p>
+  </div></details>
+</section>
+
+<section id="pr">
+  <h2>自己PR</h2>
+  <div class="pr-item">
+    <h3>「要望」から「本番稼働」までを一人で運べる</h3>
+    <p>ヒアリング・要件定義・開発・テスト・インフラ・納品・障害対応まで単独で完結。仕様の伝言ゲームによる手戻りが起きにくくなります。</p>
+  </div>
+  <div class="pr-item">
+    <h3>研究開発水準のAI理解 × 生成AIの実務適用</h3>
+    <p>機械学習研究6年の基礎体力の上で、生成AIの不確実性を前提に設計します。確信の持てない出力は人間確認に回し、実データ検証とCIで品質を担保します。</p>
+  </div>
+  <div class="pr-item">
+    <h3>非エンジニアに伝わるドキュメントとビジュアル</h3>
+    <p>デザイン実務の経験による提案書・納品資料・UIの視覚品質が差別化点。経営層向けの事業計画・財務モデル作成の経験もあります。</p>
+  </div>
+  <div class="pr-item">
+    <h3>新しい技術領域への立ち上がりの速さ</h3>
+    <p>IT未経験から1ヶ月でスーパーコンピュータのバッチ運用に到達した学習スタイルで、生成AI領域でも短期間で実務水準に。未知のスタックでも立ち上がりでカバーします。</p>
+  </div>
+</section>
+
+<section id="terms">
+  <h2>希望条件</h2>
+  <table class="plain">
+    <tr><th>希望単価</th><td>要相談(業務内容・稼働条件に応じてご相談させてください)</td></tr>
+    <tr><th>稼働</th><td>週3〜5日 / フルリモート希望(オンラインMTG常時対応可)</td></tr>
+    <tr><th>希望領域</th><td>生成AI活用業務システムの企画・要件定義〜開発(AI導入PoC、業務自動化、RAG構築、AIエージェント開発)</td></tr>
+    <tr><th>契約形態</th><td>準委任(業務委託)希望 / 請負も応相談</td></tr>
+    <tr><th>開始時期</th><td>応相談</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    クライアント名は守秘義務の範囲で業種表記としています。氏名・単価・詳細な実績資料は面談時/書類で開示します。<br>
+    © MUINA Design
+  </div>
+</footer>
+
+<button class="print-btn" onclick="window.print()">PDFで保存 / 印刷</button>
+<script>
+  // 印刷時はすべての折りたたみを開き、印刷後に元の状態へ戻す
+  let openedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    openedForPrint = [];
+    document.querySelectorAll('details:not([open])').forEach(d => {
+      d.setAttribute('open', '');
+      openedForPrint.push(d);
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    openedForPrint.forEach(d => d.removeAttribute('open'));
+    openedForPrint = [];
+  });
+</script>
+</body>
+</html>
