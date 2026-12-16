@@ -154,7 +154,7 @@
   <div class="wrap">
     <div class="stat"><div class="num">5件+</div><div class="label">生成AI業務システム<br>納品(東証上場企業経由)</div></div>
     <div class="stat"><div class="num">約8割</div><div class="label">削減した作業時間<br>(AI仕訳・営業支援)</div></div>
-    <div class="stat"><div class="num">312件</div><div class="label">自動テスト<br>(push時に自動実行)</div></div>
+    <div class="stat"><div class="num">1,600+</div><div class="label">自動テスト<br>(主要3システム合計)</div></div>
     <div class="stat"><div class="num">8年</div><div class="label">IT実務<br>(うちAI・機械学習 6年)</div></div>
   </div>
 </div>
@@ -173,28 +173,28 @@
   <p class="note">※ クライアント名は守秘義務の範囲で業種表記。各案件とも要件定義から納品・運用まで単独担当。詳細は「+」で開けます。</p>
 
   <div class="card">
-    <div class="title">レシート自動処理システム(税理士事務所向けAI自動仕訳)</div>
-    <div class="oneline">レシートPDF→勘定科目判定→会計ソフト取込CSVまで自動化。<strong>1枚数分の手入力を数十秒の確認のみに(約8割削減)</strong>、300社展開想定の設計。</div>
+    <div class="title">レシート自動処理システム(税理士事務所向けAI自動仕訳 / 本番運用中)</div>
+    <div class="oneline">レシートPDFから勘定科目判定、会計ソフト取込CSVの出力までを自動化し、本番運用中。<strong>1枚数分の手入力を数十秒の確認のみに(概算8割減)</strong>。修正履歴から学習する判定と、検算で誤りを人間確認に回す設計。</div>
     <details><summary>詳細を見る</summary><div class="body">
-      <p>GAS + Gemini 2.5 Flash(マルチモーダル)で日付・金額・税率・インボイス番号等を構造化し、過去の仕訳日記帳を学習した勘定科目の自動判定、消費税区分・軽減税率の算定、厳格仕様(Shift_JIS / 45列固定)のCSV出力までを自動化。AIの判定と決定論的な計算を分離し、確信の持てない判定は赤表示で人間確認に回す運用設計。GASの6分制限・APIレート制限にはバッチ分割と指数バックオフで対応。ユニットテスト・実PDFでのE2E検証・GitHub Actions CIを整備し、クライアントフィードバック全21件を優先度整理して折衝。</p>
-      <p class="tech">技術: Google Apps Script, Gemini API, プロンプト設計, CSV/文字コード処理, CI</p>
+      <p>GAS+Gemini(マルチモーダル)で日付・金額・税率等を構造化し、過去仕訳と修正履歴から学習する勘定科目判定(手入力>自動転記>過去仕訳の優先順位)、非課税・不課税を含む税区分の算定、厳格仕様(Shift_JIS / 45列固定)のCSV出力までを自動化。検算はレシート合計と行合計を±1円で照合し、合わない税額は書き換えずに赤表示で人間確認へ回す。判定できない科目は仮払金に落とし、理由をコメントで出力する。GASの6分制限にはPDFの自動分割・中断再開で対応。開発用と本番用のGASを分け、PR運用で本番に反映している。品質はユニットテスト726件(GAS環境を模したスタブ上で実ソースを実行)と、Geminiを実際に呼ぶE2Eテスト76項目で管理。本番モデルの更新(2026年12月)では、本番同等のプロンプトで複数モデルを比較する評価スクリプトを作成し、クライアント実例での誤り分類に基づいて切り替えを判断した。実測では実例PDF29ページ→仕訳35行を約1分で処理、読取不可0件(2026年12月)。</p>
+      <p class="tech">技術: Google Apps Script, Gemini API(モデル比較評価・設定化), プロンプト設計, CSV/文字コード処理, GitHub Actions(実API呼び出しのE2EテストをCIで実行)</p>
     </div></details>
   </div>
 
   <div class="card">
     <div class="title">業務フロー・ヒアリングAI(建築・リフォーム会社向け / GCP本番運用中)</div>
-    <div class="oneline">AIとの対話で業務の暗黙知を文書化するWebシステム。<strong>会議不要でMarkdown初稿が得られる形に転換</strong>。自動テスト312件をpush時に自動実行。</div>
+    <div class="oneline">AIとの対話で業務の暗黙知を文書化するWebシステム。<strong>会議不要でMarkdown初稿が得られる形に転換</strong>し、現場判断の記録・トレーニング機能へ拡張を継続中。自動テスト計314件をpush時に自動実行。</div>
     <details><summary>詳細を見る</summary><div class="body">
-      <p>9フェーズの業務フローをフェーズ別プロンプトのヒアリングチャットで聞き出し、案件管理・Markdown出力まで実装。FastAPIバックエンドをCloud Runにデプロイし、ステートレス設計・環境変数による機密管理を実装。認証は当初のBasic認証からIAP+ロール判定へ移行。本番障害(フェーズ遷移停止)の調査でフロントエンドのエラーハンドリング欠如を特定・修正し再発防止。継続開発で機能を拡張し、自動テストは計312件(pytest 279+JS 33、2026年12月時点)、失敗するとpushできない運用。</p>
+      <p>9フェーズの業務フローをフェーズ別プロンプトのヒアリングで聞き出し、Markdownとして出力する。2026年11月以降、現場の判断を4つの質問で記録しAIが整理する「判断メモ」、経営者がメモを読む画面、お題選択式の段階的トレーニング、未読のメール通知、記録のCSV/zipダウンロードを追加。FastAPIをCloud Runで本番運用し、認証はIAP+ロール判定(当初のBasic認証は無効化済み)。依存ライブラリを増やさない方針で、Gmail APIの送信を鍵ファイルなし(サービスアカウントの署名API)で実装し、GCSの条件付き書き込みで複数インスタンス時の二重送信を防いでいる。本番障害の調査から再発防止までの対応経験あり。テストはpytest 281件+JS検査33件の計314件(外部APIはモック)で、push時のフックとGitHub Actionsの両方で自動実行、失敗するとpushできない運用。</p>
       <p class="tech">技術: Python, FastAPI, Gemini API, Cloud Run / GCS, pytest, IAP・ロール判定</p>
     </div></details>
   </div>
 
   <div class="card">
-    <div class="title">動画マニュアル自動生成パイプライン(ITシステム会社向け)</div>
+    <div class="title">動画マニュアル自動生成パイプライン(ITシステム会社向け / 納品済み・実機稼働中)</div>
     <div class="oneline">操作動画から画像入りWordマニュアルを自動生成。<strong>1本約8時間→約1時間(約85%削減)</strong>。クライアントが自社サービスへの組込を検討する評価。</div>
     <details><summary>詳細を見る</summary><div class="body">
-      <p>Whisperのタイムスタンプ付き文字起こしと、固定間隔/シーン変化検知のスクリーンショット抽出を対応づけた構造化JSONを生成し、Custom GPTと連携して手順整理・画像選定・Word生成まで自動化。納品後にブラウザGUI版へ拡張し、venv自動構築込みのWindowsワンクリック導入パッケージを整備。依存ライブラリ非互換やプロキシ環境起因の障害も特定・解消し、クリーン環境での再現テストを納品標準に。</p>
+      <p>Whisperのタイムスタンプ付き文字起こしと、固定間隔/シーン変化検知のスクリーンショット抽出を対応づけた構造化JSONを生成し、Custom GPTと連携して手順整理・画像選定・Word生成まで自動化。動画の前処理はクライアントが自分の環境で実行できるようブラウザGUI化し、venv自動構築込みのWindowsワンクリック導入パッケージとあわせて整備。依存ライブラリ非互換やプロキシ環境起因の障害も特定・解消し、クリーン環境での再現テストを納品標準にしている。</p>
       <p class="tech">技術: Python, ffmpeg, Whisper, Custom GPT, Gradio, Windows配布パッケージング</p>
     </div></details>
   </div>
@@ -209,11 +209,20 @@
   </div>
 
   <div class="card">
-    <div class="title">見積作成支援AI(清掃会社向け)</div>
-    <div class="oneline">「見積を作るAI」ではなく「前後を支援する整理・監査AI」として設計。<strong>AIに金額の最終判断をさせない制約で誤見積リスクを構造的に排除</strong>。</div>
+    <div class="title">問い合わせ対応AI導入支援・FAQ整備(計測機器メーカー向け / 納品済み)</div>
+    <div class="oneline">AIチャットボット導入の検討支援から始まり、協議の結果、FAQの整備を先行する方針に。<strong>FAQ 208問の整備から、掲載ページの制作の提案・実装、更新ツールの納品まで</strong>を担い、クライアントの内製運用につなげた。</div>
     <details><summary>詳細を見る</summary><div class="body">
-      <p>下見メモ整理・清掃箇所候補提示・確認事項抽出・見積チェックの4機能に役割を絞り、既存の見積計算ロジック(スプレッドシート)を変えずに導入できる構成を提案。実際の見積シート雛形の列構成を分析してプロンプトに反映し、確認観点そのものを標準化。初期構築15〜25時間に抑えて導入ハードルを最小化。</p>
-      <p class="tech">技術: Custom GPT, プロンプトエンジニアリング, GAS + Gemini API(拡張設計)</p>
+      <p>計測機器メーカーの問い合わせ対応負担の削減を支援。過去の問い合わせメール(個人情報をマスキングして分析)・製品カタログ・取扱説明書からFAQを段階的に作成し、クライアント確認を反映して公開208問に整備した。実際の問い合わせに対するFAQのカバー率分析(分析時点で約43%)を作成の優先度に反映。SaaS型チャットボット4社の比較評価を行い、立場やAIへの理解度が異なる関係者に向けて、AIにできること・できないことや誤回答の直し方の運用までを図解した検討資料を作成し、意思決定を支えた。FAQの掲載ページは当初の作業範囲外だったが、Web担当者の運用負担を見越して、UI・UXデザインから実装までをこちらから提案して担当。キーワード検索・製品別の絞り込み・カテゴリ折りたたみを備えた単一HTMLで、既存サイトのデザインに合わせて設計。Excel台帳からページを再生成するブラウザ完結型ツール(ネット接続不要)とA4一枚の更新手順書をあわせて納品し、クライアントが自力で更新できる形にした。</p>
+      <p class="tech">技術: Python(openpyxl), HTML/CSS/JavaScript(SheetJS), Excel台帳設計, WordPress, GitHub</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="title">見積作成支援AIシステム(清掃会社向け / 開発中)</div>
+    <div class="oneline">下見メモの整理から見積下書きの作成、抜け漏れの確認、見積書PDFの出力までをスプレッドシート上で支援。<strong>単価は台帳から転記する決定論設計で、AIに金額の判断をさせない</strong>。</div>
+    <details><summary>詳細を見る</summary><div class="body">
+      <p>既存の見積計算シートと事例台帳を土台に、GAS+Gemini APIで構築中。下見メモのAI整理(常駐清掃/ハウスクリーニングの2業態)、整理結果からの見積下書きシート作成、台帳の過去事例と照らし合わせる抜け漏れチェック、戸建て向け見積書PDFの出力(税込・税別の切替、有効期限の自動記入)を実装。AI呼び出しの失敗には再試行と代替モデルへの切り替え、出力形式が崩れた場合の段階的な受け止めを備え、失敗はすべて利用ログに残す。品質はユニットテスト598件を含む18項目の自動検査をcommit前に実行し、GitHub ActionsでGeminiを実際に呼ぶテストをpushごとに実行。テスト用シートでの通し確認(30段)まで済ませ、クライアントと要件を確認しながら導入に向けて開発を進めている。</p>
+      <p class="tech">技術: Google Apps Script(V8), Gemini API(代替モデル・リトライ構成), スプレッドシート, clasp, GitHub Actions</p>
     </div></details>
   </div>
 
@@ -237,12 +246,12 @@
     <span><b>デザイン</b> UI / グラフィック実務</span>
   </div>
   <details><summary>全スタックの詳細を見る</summary><div class="body">
-    <p><strong>生成AI / LLM:</strong> Gemini API(2.5 Flash・マルチモーダル / google-genai SDK), OpenAI GPT系(Custom GPT + Code Interpreter), Claude API, プロンプト設計, Few-shot設計, RAG構成設計, マルチエージェント設計, Whisper, VOICEVOX</p>
+    <p><strong>生成AI / LLM:</strong> Gemini API(2.5 / 3.8 Flash・マルチモーダル / google-genai SDK・フォールバック / リトライ構成), OpenAI GPT系(Custom GPT + Code Interpreter), Claude API, プロンプト設計, Few-shot設計, RAG構成設計, マルチエージェント設計, Whisper, VOICEVOX</p>
     <p><strong>機械学習 / データ:</strong> 地球環境予測AIモデルの研究開発・運用(6年・セルオートマトン×機械学習、scikit-learnでのモデル構築/特徴量設計/精度改善), 大規模観測・シミュレーションデータ処理, Linux / HPC(スーパーコンピュータ運用)</p>
     <p><strong>AI実務適用設計:</strong> 非決定論的なAI判定と決定論的処理の分離設計, 人間確認前提の運用フロー, レート制限対策(モデル自動フォールバック / 指数バックオフ), AI品質管理サブエージェント構成</p>
     <p><strong>言語 / FW:</strong> Python 通算6年(FastAPI, Flask, Gradio), JavaScript / TypeScript 1年強(GAS, React Native / Expo), bash 10年, Fortran90 1年半, Linux 6年半</p>
     <p><strong>クラウド / インフラ:</strong> Google Cloud(Cloud Run, Cloud Storage, Artifact Registry), Firebase, ステートレス設計, 認証・アクセス制御(IAP+ロール判定, Basic認証), SQLite</p>
-    <p><strong>品質保証 / CI:</strong> pytest(外部APIモック化), 実データE2E検証, GitHub Actions, push時のテスト自動実行(失敗時はpush不可), クリーン環境での再現テスト, バージョン固定</p>
+    <p><strong>品質保証 / CI:</strong> pytest(外部APIモック化), 実データE2E検証, LLMを実際に呼ぶE2EテストのCI運用, モデル更新時の実データ比較評価, GitHub Actions, push時のテスト自動実行(失敗時はpush不可), クリーン環境での再現テスト, バージョン固定</p>
     <p><strong>業務ツール開発:</strong> 会計ソフト連携CSV(Shift_JIS / 固定列), WeasyPrint / ReportLab帳票PDF, Office文書自動生成, 動画処理, Windows配布パッケージ</p>
     <p><strong>上流工程 / 折衝:</strong> 要望ヒアリング, 要件定義, 機能仕様書・テスト計画, 見積・提案書, クライアント折衝, 操作マニュアル・納品資料, 事業計画・財務モデル策定</p>
     <p><strong>AI駆動開発:</strong> Claude Code / Codex等の複数エージェント併用のディレクション, MCP連携, YAMLベースのパイプライン設計</p>
